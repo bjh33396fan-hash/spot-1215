@@ -29,16 +29,18 @@ export const PROP_KINDS = [
   'cloud', 'bird', 'star',
 ];
 
-// Colours are dusty on purpose: one family per scene, a single warm
-// accent, deep ink outlines. sky = [top, horizon], far = silhouette
-// band, ground/ground2 = the two floor tones, pal = prop colours.
+// Colours are jewel-bright on purpose: a deep saturated sky and
+// floor in every scene so the big shapes read first, one hot accent,
+// deep ink outlines, and props in saturated enamel tones.
+// sky = [top, horizon], far = silhouette band, ground/ground2 =
+// the two floor tones, pal = prop colours.
 export const SCENES = [
   {
     id: 'market', name: 'Lantern Night Market', sub: 'Pip started with the dumpling stalls',
     seed: 1103, backdrop: 'rooftops',
-    sky: ['#55506e', '#9a7a80'], far: '#605670', ground: '#7d6656', ground2: '#6a5546',
-    accent: '#e0a458', ink: '#2c2438',
-    pal: ['#c96f4a', '#d9a05b', '#7d9b76', '#5f7f8c', '#b5524c', '#e3d3ae'],
+    sky: ['#1d2a6b', '#7a2e6d'], far: '#2a1e4f', ground: '#5b2a4a', ground2: '#471f3c',
+    accent: '#ffb02e', ink: '#160f2e',
+    pal: ['#ff5a3c', '#ffb02e', '#2ec4b6', '#3a86ff', '#ff2e88', '#ffe66d'],
     skyPool: ['lantern', 'banner', 'cloud', 'lantern', 'bird', 'banner'],
     midPool: ['stall', 'lamp', 'crate', 'stall', 'sign', 'barrel', 'stall', 'lamp', 'crate', 'banner'],
     groundPool: ['crate', 'barrel', 'cat', 'stall', 'lantern', 'bench', 'crate', 'sign', 'barrel', 'cat', 'lamp', 'crate'],
@@ -46,9 +48,9 @@ export const SCENES = [
   {
     id: 'harbour', name: 'Lighthouse Harbour', sub: 'the boats came home one sail short',
     seed: 2207, backdrop: 'lighthouse',
-    sky: ['#7fa3b8', '#d9c9a8'], far: '#5d7d8c', ground: '#4e7d8a', ground2: '#426b78',
-    accent: '#c9553e', ink: '#26343e',
-    pal: ['#c9553e', '#e3d3ae', '#5f7f8c', '#d9a05b', '#7d9b76', '#8a5f4a'],
+    sky: ['#0b3d91', '#2a9d8f'], far: '#073b4c', ground: '#118ab2', ground2: '#0b6e8c',
+    accent: '#ef476f', ink: '#06283d',
+    pal: ['#ef476f', '#ffd166', '#06d6a0', '#118ab2', '#f78c6b', '#fff3d6'],
     skyPool: ['cloud', 'bird', 'cloud', 'bird', 'cloud', 'bird'],
     midPool: ['boat', 'boat', 'lamp', 'boat', 'sign', 'boat', 'crate', 'boat', 'lamp', 'boat'],
     groundPool: ['crate', 'barrel', 'bench', 'cat', 'lamp', 'crate', 'barrel', 'sign', 'bench', 'crate', 'cat', 'barrel'],
@@ -56,9 +58,9 @@ export const SCENES = [
   {
     id: 'snow', name: 'Snowy Pine Village', sub: 'someone moved the snowmen in the night',
     seed: 3311, backdrop: 'mountains',
-    sky: ['#8fb0c4', '#e0ddd2'], far: '#6e8a9c', ground: '#e6e2d6', ground2: '#d4cfbe',
-    accent: '#b5524c', ink: '#33424e',
-    pal: ['#4e7263', '#b5524c', '#d9a05b', '#5f7f8c', '#e8e4da', '#7d9b76'],
+    sky: ['#123a7d', '#5e60ce'], far: '#1d3557', ground: '#dbeafe', ground2: '#bfdbfe',
+    accent: '#e63946', ink: '#10243e',
+    pal: ['#06d6a0', '#e63946', '#ffb703', '#118ab2', '#ffffff', '#2ec4b6'],
     skyPool: ['cloud', 'star', 'cloud', 'bird', 'cloud', 'star'],
     midPool: ['pine', 'lamp', 'pine', 'sign', 'pine', 'bench', 'pine', 'lamp', 'pine', 'crate'],
     groundPool: ['snowman', 'pine', 'cat', 'lamp', 'bench', 'snowman', 'crate', 'sign', 'pine', 'cat', 'snowman', 'lamp'],
@@ -66,9 +68,9 @@ export const SCENES = [
   {
     id: 'library', name: 'The Grand Library', sub: 'seven books are not where they were',
     seed: 4417, backdrop: 'library',
-    sky: ['#63523f', '#82684c'], far: '#52402f', ground: '#73573c', ground2: '#624a34',
-    accent: '#d9a05b', ink: '#2e2118',
-    pal: ['#8a4a3c', '#4e6e5c', '#3e5a74', '#b5823c', '#6e4a63', '#c9b48a'],
+    sky: ['#57194d', '#8a3a63'], far: '#401238', ground: '#8a4a24', ground2: '#71400f',
+    accent: '#ffb02e', ink: '#24081f',
+    pal: ['#e63946', '#06d6a0', '#118ab2', '#ffb703', '#9b5de5', '#c95d8f'],
     skyPool: ['lantern', 'banner', 'lantern', 'banner', 'lantern', 'banner'],
     midPool: ['shelf', 'globe', 'shelf', 'lamp', 'shelf', 'chair', 'shelf', 'globe', 'shelf', 'sign'],
     groundPool: ['chair', 'crate', 'cat', 'globe', 'lamp', 'bench', 'chair', 'crate', 'cat', 'sign', 'globe', 'chair'],
@@ -76,9 +78,9 @@ export const SCENES = [
   {
     id: 'oasis', name: 'Desert Oasis Caravan', sub: 'the caravan lost more than its way',
     seed: 5521, backdrop: 'dunes',
-    sky: ['#c9a06b', '#e8d9b0'], far: '#b5824e', ground: '#dcbd85', ground2: '#cba96f',
-    accent: '#4e7d74', ink: '#4a3520',
-    pal: ['#4e7d74', '#b5524c', '#7d9b5c', '#c96f4a', '#e3d3ae', '#8a5f4a'],
+    sky: ['#7b2d8b', '#ff9e3c'], far: '#b3541e', ground: '#f2b544', ground2: '#dd9430',
+    accent: '#00a896', ink: '#3d1d05',
+    pal: ['#00a896', '#e63946', '#2ec4b6', '#ff5a3c', '#ffe66d', '#7b2d8b'],
     skyPool: ['cloud', 'bird', 'cloud', 'bird', 'cloud', 'bird'],
     midPool: ['palm', 'tent', 'cactus', 'palm', 'sign', 'tent', 'palm', 'crate', 'cactus', 'palm'],
     groundPool: ['crate', 'barrel', 'cat', 'cactus', 'tent', 'bench', 'crate', 'sign', 'barrel', 'cat', 'lamp', 'crate'],
@@ -86,9 +88,9 @@ export const SCENES = [
   {
     id: 'station', name: 'Rainy Station Platform', sub: 'the last train left something behind',
     seed: 6623, backdrop: 'train',
-    sky: ['#5c6e7d', '#9aa5a3'], far: '#43525e', ground: '#6b6f6a', ground2: '#585c58',
-    accent: '#c9a03c', ink: '#26303a',
-    pal: ['#b5524c', '#3e5a74', '#c9a03c', '#5c7263', '#8a5f6e', '#d8d2c2'],
+    sky: ['#14213d', '#3a5a8c'], far: '#0d1b2e', ground: '#355070', ground2: '#2a405c',
+    accent: '#ffb703', ink: '#0a1428',
+    pal: ['#e63946', '#3a86ff', '#ffb703', '#06d6a0', '#9b5de5', '#f2ead2'],
     skyPool: ['cloud', 'cloud', 'bird', 'cloud', 'cloud', 'bird'],
     midPool: ['lamp', 'sign', 'bench', 'lamp', 'crate', 'sign', 'lamp', 'bench', 'crate', 'lamp'],
     groundPool: ['umbrella', 'crate', 'cat', 'bench', 'umbrella', 'sign', 'crate', 'umbrella', 'cat', 'lamp', 'bench', 'crate'],
@@ -96,9 +98,9 @@ export const SCENES = [
   {
     id: 'reef', name: 'Coral Reef Gallery', sub: 'even the fish are not the same fish',
     seed: 7729, backdrop: 'reef',
-    sky: ['#47737c', '#7fa3a3'], far: '#3d686e', ground: '#c9b98f', ground2: '#b3a37a',
-    accent: '#d97757', ink: '#17323c',
-    pal: ['#d97757', '#e0a458', '#7fb069', '#c95d7b', '#e8e0c8', '#5c8ab0'],
+    sky: ['#14507e', '#2a7fa8'], far: '#17557f', ground: '#e8c86a', ground2: '#d4ae4e',
+    accent: '#ff5a3c', ink: '#012a4a',
+    pal: ['#ff5a3c', '#ffb02e', '#06d6a0', '#e56ba8', '#f2e3b3', '#5c8ab0'],
     skyPool: ['fish', 'fish', 'fish', 'fish', 'fish', 'fish'],
     midPool: ['fish', 'kelp', 'fish', 'coral', 'fish', 'kelp', 'fish', 'coral', 'fish', 'kelp'],
     groundPool: ['coral', 'shell', 'kelp', 'coral', 'shell', 'coral', 'coral', 'kelp', 'shell', 'coral', 'shell', 'kelp'],
@@ -106,9 +108,9 @@ export const SCENES = [
   {
     id: 'farm', name: 'Harvest Farm at Dusk', sub: 'the pumpkins have been rearranged',
     seed: 8831, backdrop: 'barn',
-    sky: ['#8a6a7d', '#e0b48a'], far: '#6e5245', ground: '#a97e4a', ground2: '#94703f',
-    accent: '#c96f2e', ink: '#3a2a1c',
-    pal: ['#c96f2e', '#d9a05b', '#7d9b5c', '#b5524c', '#e3d3ae', '#8a5f4a'],
+    sky: ['#5e60ce', '#ff7b54'], far: '#4a2c6d', ground: '#e07a1f', ground2: '#c2610f',
+    accent: '#ffb703', ink: '#2d1450',
+    pal: ['#ff7b1c', '#ffb703', '#38b000', '#e63946', '#ffe66d', '#7b2d8b'],
     skyPool: ['cloud', 'bird', 'cloud', 'bird', 'cloud', 'bird'],
     midPool: ['haystack', 'sign', 'pine', 'haystack', 'crate', 'pine', 'haystack', 'lamp', 'pine', 'crate'],
     groundPool: ['pumpkin', 'crate', 'cat', 'pumpkin', 'barrel', 'bench', 'pumpkin', 'sign', 'crate', 'cat', 'pumpkin', 'barrel'],
@@ -116,9 +118,9 @@ export const SCENES = [
   {
     id: 'square', name: 'Clocktower Square', sub: 'the clock struck thirteen, then hid',
     seed: 9937, backdrop: 'clocktower',
-    sky: ['#7d94a8', '#dcc7a3'], far: '#5c6e7d', ground: '#9a8f7d', ground2: '#857a68',
-    accent: '#b5524c', ink: '#2e3742',
-    pal: ['#b5524c', '#5f7f8c', '#d9a05b', '#7d9b76', '#e3d3ae', '#8a5f6e'],
+    sky: ['#0b3d91', '#48cae4'], far: '#123a6d', ground: '#7f5539', ground2: '#654321',
+    accent: '#e63946', ink: '#0a1e3c',
+    pal: ['#e63946', '#118ab2', '#ffb703', '#06d6a0', '#ffe66d', '#9b5de5'],
     skyPool: ['banner', 'cloud', 'bird', 'banner', 'cloud', 'bird'],
     midPool: ['stall', 'lamp', 'bench', 'stall', 'sign', 'lamp', 'stall', 'bench', 'crate', 'lamp'],
     groundPool: ['fountain', 'bench', 'cat', 'crate', 'lamp', 'fountain', 'sign', 'bench', 'cat', 'crate', 'lamp', 'bench'],
@@ -126,9 +128,9 @@ export const SCENES = [
   {
     id: 'garden', name: 'Bamboo Tea Garden', sub: 'the tea went cold while Pip played',
     seed: 10441, backdrop: 'bridge',
-    sky: ['#8aa88f', '#d9ddc2'], far: '#5c7d63', ground: '#7d9b76', ground2: '#6a8563',
-    accent: '#c9553e', ink: '#2c3a2e',
-    pal: ['#4e7d5c', '#c9553e', '#e3d3ae', '#8a6a4a', '#5f8c7d', '#d9a05b'],
+    sky: ['#065f46', '#34d399'], far: '#04402f', ground: '#16a34a', ground2: '#12823c',
+    accent: '#ff5a3c', ink: '#052e22',
+    pal: ['#22c55e', '#ff5a3c', '#ffe66d', '#a16207', '#2ec4b6', '#ffb02e'],
     skyPool: ['lantern', 'bird', 'cloud', 'lantern', 'bird', 'cloud'],
     midPool: ['bamboo', 'lantern', 'bamboo', 'sign', 'bamboo', 'bench', 'bamboo', 'lantern', 'bamboo', 'crate'],
     groundPool: ['lantern', 'bench', 'cat', 'crate', 'bamboo', 'sign', 'lantern', 'cat', 'bench', 'crate', 'lantern', 'bamboo'],
@@ -136,9 +138,9 @@ export const SCENES = [
   {
     id: 'springs', name: 'Volcano Hot Springs', sub: 'steam hides a multitude of changes',
     seed: 11543, backdrop: 'volcano',
-    sky: ['#7d7a8c', '#d9bfa3'], far: '#5c5568', ground: '#8c7d6e', ground2: '#786a5c',
-    accent: '#c96f4a', ink: '#322c38',
-    pal: ['#c96f4a', '#4e7263', '#e3d3ae', '#5f7f8c', '#b5524c', '#d9a05b'],
+    sky: ['#3a0ca3', '#7209b7'], far: '#2a0766', ground: '#6d28a8', ground2: '#581c87',
+    accent: '#ff8500', ink: '#1d0640',
+    pal: ['#ff8500', '#06d6a0', '#ffe66d', '#3a86ff', '#f15bb5', '#ffb02e'],
     skyPool: ['cloud', 'cloud', 'bird', 'cloud', 'cloud', 'bird'],
     midPool: ['pine', 'lantern', 'pine', 'sign', 'pine', 'bench', 'pine', 'lantern', 'pine', 'crate'],
     groundPool: ['barrel', 'bench', 'cat', 'lantern', 'crate', 'sign', 'barrel', 'cat', 'bench', 'lantern', 'crate', 'barrel'],
@@ -146,9 +148,9 @@ export const SCENES = [
   {
     id: 'observatory', name: 'Observatory Hill', sub: 'Pip saved the starriest picture for last',
     seed: 12647, backdrop: 'observatory',
-    sky: ['#363c5c', '#666380'], far: '#444866', ground: '#4f5e55', ground2: '#425149',
-    accent: '#e0c458', ink: '#1c2038',
-    pal: ['#e0c458', '#8a9bb5', '#c96f4a', '#7d9b76', '#e8e4da', '#b5524c'],
+    sky: ['#171748', '#4520a0'], far: '#23236b', ground: '#1a5c36', ground2: '#144a2b',
+    accent: '#ffd60a', ink: '#05052a',
+    pal: ['#ffd60a', '#4cc9f0', '#ff5a3c', '#06d6a0', '#ffffff', '#f15bb5'],
     skyPool: ['star', 'star', 'cloud', 'star', 'star', 'cloud'],
     midPool: ['pine', 'telescope', 'pine', 'lamp', 'pine', 'sign', 'pine', 'telescope', 'pine', 'bench'],
     groundPool: ['telescope', 'cat', 'crate', 'lamp', 'bench', 'sign', 'telescope', 'cat', 'crate', 'lamp', 'bench', 'cat'],

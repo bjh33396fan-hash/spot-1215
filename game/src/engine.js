@@ -27,7 +27,8 @@ export function rng(seed) {
 
 // Lay out one scene: 6 sky props, 10 in the middle ground, 12 in the
 // foreground, each in its own slot with a seeded jitter so nothing
-// stacks and every prop stays readable at a glance.
+// stacks. Props are painted big — the foreground row stands a third
+// taller than life — so every shape reads at a glance.
 export function layoutScene(scene) {
   const r = rng(scene.seed);
   const props = [];
@@ -48,9 +49,9 @@ export function layoutScene(scene) {
       });
     }
   };
-  row(scene.skyPool, 'sky', 92, 0.8);
-  row(scene.midPool, 'mid', 308, 0.95);
-  row(scene.groundPool, 'ground', 448, 1.18);
+  row(scene.skyPool, 'sky', 96, 0.92);
+  row(scene.midPool, 'mid', 310, 1.1);
+  row(scene.groundPool, 'ground', 452, 1.34);
   return props;
 }
 
