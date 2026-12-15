@@ -1,12 +1,14 @@
-// SECOND SIGHT — Pip the sprite slipped into the gallery at night
-// and changed seven things in every picture; you are the night
-// guard, and dawn opens the doors in four minutes. A complete spot
-// the difference game: 12 scenes, 84 hidden changes, 336 painted
-// props of 31 kinds, from a lantern night market to a coral reef
-// to the observatory hill where Pip saved his best trick for last.
-// Core loop: two near-identical paintings side by side; click a
-// change on either one and a numbered ring pins it on both, while
-// the big counter counts down how many are still hiding. Pip's
+// PIP WAS HERE — Pip changed 7 things in every picture. The sprite
+// slipped into the gallery at night and rearranged every painting;
+// you are the night guard, and dawn opens the doors in four
+// minutes. A complete spot the difference game: 12 scenes, 84
+// hidden changes, 336 painted props of 31 kinds, from a lantern
+// night market to a coral reef to the observatory hill where Pip
+// saved his best trick for last.
+// Core loop: the BEFORE painting and Pip's AFTER painting hang
+// side by side; click a change on either one and a numbered ring
+// pins it on both, while the big counter counts down how many of
+// his seven are still hiding in each picture. Pip's
 // changes are seven kinds — a prop vanishes, changes colour, grows,
 // shrinks, slides sideways, faces the other way, or turns into a
 // different prop — and every scene uses each kind once. Wrong

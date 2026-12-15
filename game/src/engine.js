@@ -1,10 +1,11 @@
-// SECOND SIGHT — Pip changed seven things in every picture; find
-// them all before dawn. 12 scenes, 84 hidden changes, 336 props.
+// PIP WAS HERE — Pip changed 7 things in every picture; catch all
+// seven in each painting before dawn. 12 scenes, 84 hidden
+// changes, 336 props.
 // ROLE: the rules, with no drawing and no DOM, so a robot can play
 // every scene headlessly. It lays each scene's 28 props out from the
-// scene seed (both pictures share that layout), picks seven spread
-// out props and mutates them on the right-hand picture only, then
-// judges clicks, hints, the dawn timer, score and stars.
+// scene seed (BEFORE and AFTER share that layout), picks seven
+// spread out props and mutates them on Pip's right-hand picture
+// only, then judges clicks, hints, the dawn timer, score and stars.
 
 import { SCENES, DIFFS_PER_SCENE, DIFF_KINDS, FLIPPABLE, SCENE_TIME, HINTS_PER_SCENE } from './data.js';
 

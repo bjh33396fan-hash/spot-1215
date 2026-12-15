@@ -1,11 +1,11 @@
-// SECOND SIGHT — Pip changed seven things in every picture; the
-// two pictures must look like one painting twice, or the game is
-// unfair. 12 scenes, 84 hidden changes, 336 props, 31 prop kinds.
+// PIP WAS HERE — Pip changed 7 things in every picture; BEFORE and
+// AFTER must look like one painting twice, or the game is unfair.
+// 12 scenes, 84 hidden changes, 336 props, 31 prop kinds.
 // ROLE: all scene painting. One backdrop painter per scene kind
 // (rooftops, lighthouse, library, reef, observatory…) and one small
 // flat painter per prop kind, drawn from a shared dusty palette with
-// ink outlines. Everything is seeded, so the left and right pictures
-// render pixel-identical except for Pip's seven changes.
+// ink outlines. Everything is seeded, so Pip's AFTER picture renders
+// pixel-identical to BEFORE except for the seven things he changed.
 
 import { rng, PIC_W, PIC_H } from './engine.js';
 

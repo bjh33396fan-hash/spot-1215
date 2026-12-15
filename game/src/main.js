@@ -1,6 +1,6 @@
-// SECOND SIGHT — Pip changed seven things in every picture; click
-// a change on either painting and a numbered ring pins it, while
-// the counter at the top counts down what is still hiding.
+// PIP WAS HERE — Pip changed 7 things in every picture; click a
+// change on either painting and a numbered ring pins it on both,
+// while the big counter counts down how many are still hiding.
 // 12 scenes, 84 hidden changes, 336 props, dawn in four minutes.
 // ROLE: wiring. Canvas sizing, mouse and keyboard input, the game
 // loop, localStorage progress, and the ?shot=1..4 still frames the
@@ -69,7 +69,7 @@ if (shot) {
   game.message = `${game.foundCount} pinned, ${7 - game.foundCount} still hiding. Pip is giggling somewhere.`;
   ui.t = 1.2;
   drawFrame(ctx, game, ui);
-  document.title = 'SECOND SIGHT — shot ready';
+  document.title = 'PIP WAS HERE — shot ready';
 } else {
   goScene(Math.min(game.unlocked - 1, SCENES.length - 1));
   let last = performance.now();

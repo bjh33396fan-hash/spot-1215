@@ -1,8 +1,10 @@
-// SECOND SIGHT — Pip changed seven things in every picture; the
-// frame around the pictures says so at a glance: two near-identical
-// paintings side by side, numbered rings on the changes found, and
-// a big counter of how many are still hiding. 12 scenes, 84 hidden
-// changes, 336 props.
+// PIP WAS HERE — Pip changed 7 things in every picture, and the
+// frame around the paintings shouts it before anything else: Pip
+// himself, big, wearing a badge with his number, the hook in heavy
+// type beside him, then the evidence — two near-identical pictures
+// side by side, numbered rings on the changes found, and a big
+// counter of how many are still hiding. 12 scenes, 84 hidden
+// changes, 336 props, dawn in four minutes.
 // ROLE: drawing the whole 1280x720 frame — deep-ink gallery wall,
 // gold count line, the two framed pictures with their markers, the
 // dawn timer bar, progress dots, buttons, the scene map and the
@@ -177,10 +179,26 @@ export function drawFrame(ctx, game, ui = {}) {
   ctx.fillStyle = wall;
   ctx.fillRect(0, 0, W, H);
 
-  // Title + hook, top left, Pip beside it.
-  drawPip(ctx, 52, 46, 0.92);
-  text(ctx, 'SECOND SIGHT', 92, 34, 37, CREAM, 'left', 900);
-  text(ctx, 'Pip changed 7 things in every picture — find them!', 93, 68, 16.5, MUTED, 'left', 600);
+  // Pip himself, big enough to read as the cause at a glance,
+  // wearing a coral badge with the number of changes he made.
+  drawPip(ctx, 56, 50, 1.34);
+  ctx.beginPath();
+  ctx.arc(99, 74, 16, 0, Math.PI * 2);
+  ctx.fillStyle = CORAL;
+  ctx.fill();
+  ctx.strokeStyle = '#fff6ea';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  text(ctx, '7', 99, 75, 20, '#fff6ea', 'center', 900);
+
+  // The name, then the hook as the heavy line under it: what Pip
+  // did, in type that survives thumbnail size, his number in coral.
+  text(ctx, 'PIP WAS HERE', 124, 29, 41, CREAM, 'left', 900);
+  let hx = 125;
+  for (const [part, colour] of [['Pip changed ', CREAM], ['7 things', '#ff8a5c'], [' in every picture!', CREAM]]) {
+    text(ctx, part, hx, 72, 24.5, colour, 'left', 900);
+    hx += ctx.measureText(part).width;
+  }
 
   // Count line: gold numbers, small labels, recounted from the tables.
   const counts = [
@@ -188,16 +206,16 @@ export function drawFrame(ctx, game, ui = {}) {
     [COUNTS.diffs, 'CHANGES'],
     [COUNTS.props, 'PROPS'],
   ];
-  let cx = 588;
+  let cx = 656;
   for (const [n, label] of counts) {
-    text(ctx, String(n), cx, 36, 30, GOLD, 'left', 900);
+    text(ctx, String(n), cx, 34, 28, GOLD, 'left', 900);
     const nw = ctx.measureText(String(n)).width;
-    text(ctx, label, cx + nw + 6, 40, 14, MUTED, 'left', 800);
-    cx += nw + ctx.measureText(label).width + 34;
+    text(ctx, label, cx + nw + 6, 38, 13, MUTED, 'left', 800);
+    cx += nw + ctx.measureText(label).width + 24;
   }
-  text(ctx, `SCORE ${game.score}`, 588, 70, 17, CREAM, 'left', 800);
-  text(ctx, `★ ${game.stars.reduce((a, b) => a + b, 0)}/${SCENES.length * 3}`, 742, 70, 17, GOLD, 'left', 800);
-  text(ctx, ui.muted ? 'SOUND OFF (M)' : 'SOUND ON (M)', 846, 70, 14, MUTED, 'left', 700);
+  text(ctx, `SCORE ${game.score}`, 656, 70, 17, CREAM, 'left', 800);
+  text(ctx, `★ ${game.stars.reduce((a, b) => a + b, 0)}/${SCENES.length * 3}`, 812, 70, 17, GOLD, 'left', 800);
+  text(ctx, ui.muted ? 'SOUND OFF (M)' : 'SOUND ON (M)', 902, 70, 13, MUTED, 'left', 700);
 
   // The big remaining counter, top right in its own dark panel.
   rr(ctx, 1012, 8, 244, 82, 14);
@@ -212,8 +230,8 @@ export function drawFrame(ctx, game, ui = {}) {
 
   // Scene label row above the pictures.
   text(ctx, `SCENE ${game.sceneIndex + 1}/${SCENES.length} · ${scene.name}`, 24, 104, 19, CREAM, 'left', 900);
-  text(ctx, 'BEFORE', PIC_LEFT.x + PIC_W - 4, 104, 15, MUTED, 'right', 800);
-  text(ctx, 'AFTER — Pip was here', PIC_RIGHT.x + PIC_W - 4, 104, 15, '#e8a58a', 'right', 800);
+  text(ctx, 'BEFORE — as it hung', PIC_LEFT.x + PIC_W - 4, 104, 16.5, MUTED, 'right', 800);
+  text(ctx, 'AFTER — Pip changed 7 things', PIC_RIGHT.x + PIC_W - 4, 104, 16.5, '#ff8a5c', 'right', 900);
 
   // The two framed pictures.
   for (const [origin, props] of [[PIC_LEFT, game.props], [PIC_RIGHT, game.rightProps]]) {
@@ -338,10 +356,10 @@ export function drawFrame(ctx, game, ui = {}) {
 function drawMap(ctx, game) {
   ctx.fillStyle = 'rgba(14,17,30,0.94)';
   ctx.fillRect(0, 0, W, H);
-  drawPip(ctx, 70, 58, 1.05);
-  text(ctx, 'THE GALLERY AT NIGHT', 116, 48, 34, CREAM, 'left', 900);
-  text(ctx, `12 pictures, 7 changes in each — ${game.stars.reduce((a, b) => a + b, 0)} of ${SCENES.length * 3} stars so far. Pick a picture.`,
-    117, 84, 17, MUTED, 'left', 600);
+  drawPip(ctx, 66, 56, 1.3);
+  text(ctx, 'PIP WAS HERE — THE GALLERY', 118, 44, 34, CREAM, 'left', 900);
+  text(ctx, `Pip changed 7 things in every picture. ${game.stars.reduce((a, b) => a + b, 0)} of ${SCENES.length * 3} stars so far — pick a picture and catch him.`,
+    119, 82, 17.5, '#e8c9a8', 'left', 700);
   SCENES.forEach((scene, i) => {
     const r = mapCardRect(i);
     const open = i < game.unlocked;

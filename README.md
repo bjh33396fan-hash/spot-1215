@@ -1,8 +1,10 @@
-# SECOND SIGHT — Pip changed 7 things in every picture
+# PIP WAS HERE — Pip changed 7 things in every picture
 
-**A sprite slipped into the gallery at night and changed seven
-things in every painting.** You are the night guard. Dawn opens the
-doors in four minutes — spot every change before it does.
+**Pip the sprite slipped into the gallery at night and changed
+seven things in every painting.** You are the night guard, and the
+evidence is hanging on the wall: every BEFORE picture beside Pip's
+AFTER version. Dawn opens the doors in four minutes — spot all
+seven changes in each picture before it does.
 
 **12 scenes · 84 hidden changes · 336 painted props** — two
 near-identical pictures side by side, numbered rings on the changes
@@ -18,10 +20,10 @@ fish. Pip is small, quick and very pleased with himself.
 
 ## How to play
 
-- **Compare** — the left picture is BEFORE, the right is AFTER,
-  Pip was here. Seven things differ. Click a change on either
-  picture and a numbered ring pins it on both; the counter at the
-  top right counts down what is still hiding.
+- **Compare** — the left picture is BEFORE, as it hung; the right
+  is AFTER, Pip changed 7 things. Click a change on either picture
+  and a numbered ring pins it on both; the big counter at the top
+  right counts down how many of his seven are still hiding.
 - **Pip's seven tricks** — a prop vanishes, changes colour, grows,
   shrinks, slides sideways, faces the other way, or turns into a
   different prop entirely. Every scene uses each trick once.

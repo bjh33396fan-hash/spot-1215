@@ -1,6 +1,8 @@
-// SECOND SIGHT — Pip changed seven things in every picture; a soft
-// chime says you caught one, a low thud says dawn crept closer.
-// ROLE: tiny synthesized WebAudio sounds, no files, no network.
+// PIP WAS HERE — Pip changed 7 things in every picture; a soft
+// chime says you caught one of them, a low thud says dawn crept
+// closer while the rest are still hiding.
+// ROLE: tiny synthesized WebAudio sounds for the hunt, no files,
+// no network, nothing to download before the first picture.
 // Everything is created on the first user gesture and every call is
 // safe before that, so the game is silent until the player clicks.
 

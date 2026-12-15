@@ -1,13 +1,13 @@
-// SECOND SIGHT — Pip the sprite slipped into the gallery at night
-// and changed seven things in every picture. You are the night
-// guard: spot every change before dawn opens the doors.
+// PIP WAS HERE — Pip changed 7 things in every picture. The sprite
+// slipped into the gallery at night; you are the night guard, and
+// every change must be spotted before dawn opens the doors.
 // ROLE: the data tables. 12 scenes, 7 hidden changes in each (84 in
-// all), 28 painted props per scene (336 in all) drawn from 28 prop
+// all), 28 painted props per scene (336 in all) drawn from 31 prop
 // kinds. Every count the game shows is recounted from these tables.
 // A scene is a palette, a backdrop kind and three prop pools (sky,
 // middle ground, foreground); the engine lays the props out from the
-// scene seed, so both pictures match exactly except for the seven
-// changes Pip made to the right-hand one.
+// scene seed, so the BEFORE picture on the left and Pip's AFTER
+// picture on the right match exactly except for his seven changes.
 
 export const DIFFS_PER_SCENE = 7;
 export const PROPS_PER_SCENE = 28; // 6 sky + 10 middle + 12 foreground
