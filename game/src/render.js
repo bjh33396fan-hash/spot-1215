@@ -5,10 +5,11 @@
 // side by side, numbered rings on the changes found, and a big
 // counter of how many are still hiding. 12 scenes, 84 hidden
 // changes, 336 props, dawn in four minutes.
-// ROLE: drawing the whole 1280x720 frame — deep-ink gallery wall,
-// gold count line, the two framed pictures with their markers, the
-// dawn timer bar, progress dots, buttons, the scene map and the
-// win / dawn overlays. Input lives in main.js; rules in engine.js.
+// ROLE: drawing the whole 1280x720 frame as a poster — deep-ink
+// gallery wall, one heavy title line, the two framed pictures
+// filling the frame with their markers, one big counter, the dawn
+// timer bar, progress dots, buttons, the scene map and the win /
+// dawn overlays. Input lives in main.js; rules in engine.js.
 
 import { SCENES, COUNTS, DIFFS_PER_SCENE, SCENE_TIME } from './data.js';
 import { PIC_W, PIC_H, remaining, layoutScene } from './engine.js';
@@ -18,8 +19,8 @@ import { drawPicture } from './paint.js';
 
 export const W = 1280;
 export const H = 720;
-export const PIC_LEFT = { x: 24, y: 118 };
-export const PIC_RIGHT = { x: 656, y: 118 };
+export const PIC_LEFT = { x: 16, y: 106 };
+export const PIC_RIGHT = { x: 664, y: 106 };
 
 const INK = '#1b2033';
 const PANEL = '#272c3a';
@@ -29,9 +30,9 @@ const CORAL = '#e4572e';
 const MUTED = '#a8b0c4';
 
 export const BUTTONS = {
-  hint: { x: 852, y: 612, w: 128, h: 52 },
-  scenes: { x: 992, y: 612, w: 128, h: 52 },
-  restart: { x: 1132, y: 612, w: 124, h: 52 },
+  hint: { x: 852, y: 622, w: 128, h: 56 },
+  scenes: { x: 992, y: 622, w: 128, h: 56 },
+  restart: { x: 1132, y: 622, w: 124, h: 56 },
   next: { x: 520, y: 452, w: 240, h: 60 },
   retry: { x: 520, y: 452, w: 240, h: 60 },
 };
@@ -129,7 +130,7 @@ export function drawPip(ctx, x, y, s) {
 function drawMarker(ctx, d, ox, oy) {
   const x = ox + d.x;
   const y = oy + d.y;
-  const r = Math.min(46, d.r);
+  const r = Math.min(56, d.r);
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.strokeStyle = 'rgba(255,252,244,0.95)';
@@ -143,7 +144,7 @@ function drawMarker(ctx, d, ox, oy) {
   const bx = x + r * 0.72;
   const by = y - r * 0.72;
   ctx.beginPath();
-  ctx.arc(bx, by, 14, 0, Math.PI * 2);
+  ctx.arc(bx, by, 16, 0, Math.PI * 2);
   ctx.fillStyle = INK;
   ctx.fill();
   ctx.strokeStyle = GOLD;
@@ -181,57 +182,53 @@ export function drawFrame(ctx, game, ui = {}) {
 
   // Pip himself, big enough to read as the cause at a glance,
   // wearing a coral badge with the number of changes he made.
-  drawPip(ctx, 56, 50, 1.34);
+  drawPip(ctx, 52, 46, 1.5);
   ctx.beginPath();
-  ctx.arc(99, 74, 16, 0, Math.PI * 2);
+  ctx.arc(100, 72, 17, 0, Math.PI * 2);
   ctx.fillStyle = CORAL;
   ctx.fill();
   ctx.strokeStyle = '#fff6ea';
   ctx.lineWidth = 3;
   ctx.stroke();
-  text(ctx, '7', 99, 75, 20, '#fff6ea', 'center', 900);
+  text(ctx, '7', 100, 73, 21, '#fff6ea', 'center', 900);
 
   // The name, then the hook as the heavy line under it: what Pip
   // did, in type that survives thumbnail size, his number in coral.
-  text(ctx, 'PIP WAS HERE', 124, 29, 41, CREAM, 'left', 900);
-  let hx = 125;
+  text(ctx, 'PIP WAS HERE', 126, 28, 46, CREAM, 'left', 900);
+  let hx = 127;
   for (const [part, colour] of [['Pip changed ', CREAM], ['7 things', '#ff8a5c'], [' in every picture!', CREAM]]) {
-    text(ctx, part, hx, 72, 24.5, colour, 'left', 900);
+    text(ctx, part, hx, 70, 27, colour, 'left', 900);
     hx += ctx.measureText(part).width;
   }
 
-  // Count line: gold numbers, small labels, recounted from the tables.
+  // Count line: three gold numbers, nothing else up here.
   const counts = [
     [COUNTS.scenes, 'SCENES'],
     [COUNTS.diffs, 'CHANGES'],
     [COUNTS.props, 'PROPS'],
   ];
-  let cx = 656;
+  let cx = 616;
   for (const [n, label] of counts) {
-    text(ctx, String(n), cx, 34, 28, GOLD, 'left', 900);
+    text(ctx, String(n), cx, 42, 36, GOLD, 'left', 900);
     const nw = ctx.measureText(String(n)).width;
-    text(ctx, label, cx + nw + 6, 38, 13, MUTED, 'left', 800);
-    cx += nw + ctx.measureText(label).width + 24;
+    text(ctx, label, cx + nw + 6, 48, 14, MUTED, 'left', 800);
+    cx += nw + ctx.measureText(label).width + 22;
   }
-  text(ctx, `SCORE ${game.score}`, 656, 70, 17, CREAM, 'left', 800);
-  text(ctx, `★ ${game.stars.reduce((a, b) => a + b, 0)}/${SCENES.length * 3}`, 812, 70, 17, GOLD, 'left', 800);
-  text(ctx, ui.muted ? 'SOUND OFF (M)' : 'SOUND ON (M)', 902, 70, 13, MUTED, 'left', 700);
 
   // The big remaining counter, top right in its own dark panel.
-  rr(ctx, 1012, 8, 244, 82, 14);
+  rr(ctx, 1000, 6, 264, 86, 14);
   ctx.fillStyle = '#12172a';
   ctx.fill();
   ctx.strokeStyle = GOLD;
-  ctx.lineWidth = 2.6;
+  ctx.lineWidth = 3;
   ctx.stroke();
   const left = remaining(game);
-  text(ctx, `${left} LEFT`, 1134, 40, 47, left === 0 ? '#8fd07a' : GOLD, 'center', 900);
-  text(ctx, `${game.foundCount} of ${DIFFS_PER_SCENE} changes found`, 1134, 74, 15, MUTED, 'center', 700);
+  text(ctx, `${left} LEFT`, 1132, 38, 54, left === 0 ? '#8fd07a' : GOLD, 'center', 900);
+  text(ctx, `${game.foundCount} of ${DIFFS_PER_SCENE} pinned`, 1132, 74, 16, MUTED, 'center', 800);
 
-  // Scene label row above the pictures.
-  text(ctx, `SCENE ${game.sceneIndex + 1}/${SCENES.length} · ${scene.name}`, 24, 104, 19, CREAM, 'left', 900);
-  text(ctx, 'BEFORE — as it hung', PIC_LEFT.x + PIC_W - 4, 104, 16.5, MUTED, 'right', 800);
-  text(ctx, 'AFTER — Pip changed 7 things', PIC_RIGHT.x + PIC_W - 4, 104, 16.5, '#ff8a5c', 'right', 900);
+  // BEFORE / AFTER as two heavy tabs, nothing else on this row.
+  text(ctx, 'BEFORE', PIC_LEFT.x + PIC_W - 4, 94, 21, MUTED, 'right', 900);
+  text(ctx, 'AFTER', PIC_RIGHT.x + 4, 94, 21, '#ff8a5c', 'left', 900);
 
   // The two framed pictures.
   for (const [origin, props] of [[PIC_LEFT, game.props], [PIC_RIGHT, game.rightProps]]) {
@@ -312,23 +309,21 @@ export function drawFrame(ctx, game, ui = {}) {
     }
   }
 
-  // Bottom strip: progress dots, message, buttons.
+  // Bottom strip: big progress dots, one message line, buttons.
   for (let i = 0; i < DIFFS_PER_SCENE; i++) {
-    const x = 44 + i * 46;
-    const y = 632;
+    const x = 42 + i * 52;
+    const y = 648;
     ctx.beginPath();
-    ctx.arc(x, y, 17, 0, Math.PI * 2);
+    ctx.arc(x, y, 21, 0, Math.PI * 2);
     ctx.fillStyle = i < game.foundCount ? CORAL : PANEL;
     ctx.fill();
     ctx.strokeStyle = i < game.foundCount ? '#f4c9b8' : '#3a4260';
     ctx.lineWidth = 2.2;
     ctx.stroke();
-    text(ctx, i < game.foundCount ? '✓' : String(i + 1), x, y + 1, 16, i < game.foundCount ? '#fff6ea' : MUTED, 'center', 900);
+    text(ctx, i < game.foundCount ? '✓' : String(i + 1), x, y + 1, 19, i < game.foundCount ? '#fff6ea' : MUTED, 'center', 900);
   }
-  const msgSize = fit(ctx, game.message, 470, 18.5, 600);
-  text(ctx, game.message, 386, 632, msgSize, CREAM, 'left', 600);
-  text(ctx, scene.sub, 24, 672, 15.5, MUTED, 'left', 600);
-  text(ctx, 'Click either picture · arrows + Enter · H hint · C scenes', 386, 672, 14.5, MUTED, 'left', 600);
+  const msgSize = fit(ctx, game.message, 430, 21, 800);
+  text(ctx, game.message, 404, 648, msgSize, CREAM, 'left', 800);
 
   drawButton(ctx, BUTTONS.hint, 'HINT', `${game.hintsLeft} left`, game.hintsLeft > 0 && game.phase === 'playing');
   drawButton(ctx, BUTTONS.scenes, 'SCENES', `${game.unlocked}/${SCENES.length} open`);

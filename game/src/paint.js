@@ -4,8 +4,9 @@
 // ROLE: all scene painting. One backdrop painter per scene kind
 // (rooftops, lighthouse, library, reef, observatory…) and one bold
 // flat painter per prop kind, drawn from a shared jewel palette —
-// deep saturated skies, one huge sun or moon per picture, enamel
-// props with ink outlines. Everything is seeded, so Pip's AFTER
+// deep saturated skies, one poster-sized sun, moon, window or dome
+// per picture, enamel props with ink outlines, and almost no
+// small noise competing with them. Everything is seeded, so AFTER
 // picture renders pixel-identical to BEFORE except for the seven
 // things he changed.
 
@@ -64,7 +65,7 @@ function skyAndGround(ctx, scene) {
   ctx.fill();
   const r = rng(scene.seed * 7 + 13);
   ctx.fillStyle = 'rgba(0,0,0,0.06)';
-  for (let i = 0; i < 36; i++) {
+  for (let i = 0; i < 8; i++) {
     ctx.fillRect(r() * PIC_W, 318 + r() * 146, 3, 2);
   }
 }
@@ -81,9 +82,9 @@ function silhouetteRow(ctx, scene, baseY, minH, maxH, colour) {
     ctx.fill();
     // Lit windows, same on both sides because the seed is the same.
     ctx.fillStyle = 'rgba(255,214,140,0.85)';
-    for (let wy = baseY - h + 14; wy < baseY - 16; wy += 24) {
-      for (let wx = x + 9; wx < x + w - 12; wx += 20) {
-        if (r() < 0.55) ctx.fillRect(wx, wy, 8, 11);
+    for (let wy = baseY - h + 16; wy < baseY - 18; wy += 38) {
+      for (let wx = x + 10; wx < x + w - 14; wx += 32) {
+        if (r() < 0.5) ctx.fillRect(wx, wy, 11, 15);
       }
     }
     ctx.fillStyle = colour;
@@ -94,31 +95,31 @@ function silhouetteRow(ctx, scene, baseY, minH, maxH, colour) {
 const BACKDROPS = {
   rooftops(ctx, scene) {
     skyAndGround(ctx, scene);
-    circ(ctx, 508, 72, 46); fill(ctx, '#ffe66d');
-    circ(ctx, 490, 60, 40); fill(ctx, scene.sky[0]);
+    circ(ctx, 500, 84, 64); fill(ctx, '#ffe66d');
+    circ(ctx, 476, 68, 56); fill(ctx, scene.sky[0]);
     silhouetteRow(ctx, scene, 306, 92, 168, scene.far);
-    // String lights sagging over the market.
+    // One string of big lights sagging over the market.
     const r = rng(scene.seed + 41);
     ctx.strokeStyle = 'rgba(30,22,36,0.7)';
-    ctx.lineWidth = 2;
-    for (let row = 0; row < 2; row++) {
-      const y0 = 128 + row * 44;
+    ctx.lineWidth = 2.4;
+    for (let row = 0; row < 1; row++) {
+      const y0 = 140 + row * 44;
       ctx.beginPath();
       ctx.moveTo(-6, y0);
       ctx.quadraticCurveTo(PIC_W / 2, y0 + 52, PIC_W + 6, y0 - 8);
       ctx.stroke();
-      for (let i = 0; i <= 14; i++) {
-        const t = i / 14;
+      for (let i = 0; i <= 9; i++) {
+        const t = i / 9;
         const x = -6 + (PIC_W + 12) * t;
         const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + 52) + t * t * (y0 - 8);
-        circ(ctx, x, y + 7, 6.5 + r() * 2);
+        circ(ctx, x, y + 9, 9.5 + r() * 2);
         fill(ctx, ['#ffb02e', '#ff2e88', '#2ec4b6'][i % 3]);
       }
     }
   },
   lighthouse(ctx, scene) {
     skyAndGround(ctx, scene);
-    circ(ctx, 96, 78, 50); fill(ctx, '#ffd60a');
+    circ(ctx, 104, 92, 70); fill(ctx, '#ffd60a');
     // Sea sparkle on the middle band.
     const r = rng(scene.seed + 7);
     ctx.strokeStyle = 'rgba(255,250,235,0.5)';
@@ -177,21 +178,24 @@ const BACKDROPS = {
     g.addColorStop(1, scene.ground2);
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, PIC_W, PIC_H);
-    for (let i = 0; i < 4; i++) {
-      const x = 52 + i * 142;
-      rr(ctx, x, 54, 92, 218, 44); fill(ctx, '#ffb02e');
-      rr(ctx, x + 8, 62, 76, 202, 38); fill(ctx, '#ffcf5c');
-      ctx.strokeStyle = scene.far;
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.moveTo(x + 46, 62);
-      ctx.lineTo(x + 46, 264);
-      ctx.moveTo(x + 8, 160);
-      ctx.lineTo(x + 84, 160);
-      ctx.stroke();
-    }
+    // One poster-sized arched window, centre stage.
+    rr(ctx, 196, 26, 208, 286, 104); fill(ctx, '#ffb02e');
+    rr(ctx, 210, 40, 180, 258, 90); fill(ctx, '#ffcf5c');
+    circ(ctx, 300, 128, 52); fill(ctx, '#ffe66d');
+    ctx.strokeStyle = scene.far;
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(300, 40);
+    ctx.lineTo(300, 298);
+    ctx.moveTo(210, 184);
+    ctx.lineTo(390, 184);
+    ctx.stroke();
+    // Dark shelf masses flanking it, no small detail.
+    ctx.fillStyle = scene.far;
+    ctx.fillRect(0, 60, 128, 252);
+    ctx.fillRect(472, 60, 128, 252);
     ctx.fillStyle = 'rgba(0,0,0,0.16)';
-    for (let y = 330; y < PIC_H; y += 26) ctx.fillRect(0, y, PIC_W, 3);
+    for (let y = 340; y < PIC_H; y += 44) ctx.fillRect(0, y, PIC_W, 3);
     ctx.fillStyle = 'rgba(201,160,60,0.30)';
     ctx.beginPath();
     ctx.ellipse(PIC_W / 2, 446, 300, 30, 0, 0, TAU);
@@ -263,16 +267,18 @@ const BACKDROPS = {
     g.addColorStop(1, scene.ground2);
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, PIC_W, PIC_H);
-    // Light rays from the surface.
+    // One huge sun disc through the water, three broad rays.
+    circ(ctx, 300, 104, 88); fill(ctx, 'rgba(255,230,109,0.92)');
+    circ(ctx, 300, 104, 64); fill(ctx, '#ffe66d');
     ctx.fillStyle = 'rgba(255,250,220,0.10)';
-    for (let i = 0; i < 5; i++) {
-      tri(ctx, 40 + i * 128, 0, 96 + i * 128, 0, 150 + i * 128, 380);
+    for (let i = 0; i < 3; i++) {
+      tri(ctx, 60 + i * 200, 0, 140 + i * 200, 0, 210 + i * 200, 380);
       ctx.fill();
     }
     const r = rng(scene.seed + 17);
     ctx.strokeStyle = 'rgba(255,255,255,0.5)';
-    ctx.lineWidth = 1.6;
-    for (let i = 0; i < 40; i++) {
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 14; i++) {
       circ(ctx, r() * PIC_W, 30 + r() * 330, 2 + r() * 4);
       ctx.stroke();
     }
@@ -413,12 +419,12 @@ const BACKDROPS = {
     skyAndGround(ctx, scene);
     const r = rng(scene.seed + 31);
     ctx.fillStyle = '#f2ead2';
-    for (let i = 0; i < 90; i++) {
-      circ(ctx, r() * PIC_W, r() * 250, r() < 0.12 ? 2.4 : 1.4);
+    for (let i = 0; i < 40; i++) {
+      circ(ctx, r() * PIC_W, r() * 250, r() < 0.12 ? 2.8 : 1.7);
       ctx.fill();
     }
-    circ(ctx, 512, 70, 42); fill(ctx, '#ffe66d');
-    circ(ctx, 496, 58, 36); fill(ctx, scene.sky[0]);
+    circ(ctx, 496, 88, 66); fill(ctx, '#ffe66d');
+    circ(ctx, 470, 72, 58); fill(ctx, scene.sky[0]);
     // Hill and dome.
     ctx.fillStyle = scene.far;
     ctx.beginPath();
@@ -428,9 +434,9 @@ const BACKDROPS = {
     ctx.fill();
     ctx.fillStyle = '#8a9bb5';
     ctx.beginPath();
-    ctx.arc(300, 238, 64, Math.PI, TAU);
+    ctx.arc(300, 252, 92, Math.PI, TAU);
     ctx.fill();
-    ctx.fillRect(236, 238, 128, 34);
+    ctx.fillRect(208, 252, 184, 40);
     ctx.fillStyle = scene.ink;
     ctx.fillRect(292, 176, 15, 44);
     ctx.save();

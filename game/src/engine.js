@@ -27,8 +27,9 @@ export function rng(seed) {
 
 // Lay out one scene: 6 sky props, 10 in the middle ground, 12 in the
 // foreground, each in its own slot with a seeded jitter so nothing
-// stacks. Props are painted big — the foreground row stands a third
-// taller than life — so every shape reads at a glance.
+// stacks. Props are painted poster-big — the foreground row stands
+// well over half again taller than life — so a handful of huge
+// shapes, not a crowd of small ones, fills each picture.
 export function layoutScene(scene) {
   const r = rng(scene.seed);
   const props = [];
@@ -49,9 +50,9 @@ export function layoutScene(scene) {
       });
     }
   };
-  row(scene.skyPool, 'sky', 96, 0.92);
-  row(scene.midPool, 'mid', 310, 1.1);
-  row(scene.groundPool, 'ground', 452, 1.34);
+  row(scene.skyPool, 'sky', 104, 1.14);
+  row(scene.midPool, 'mid', 318, 1.36);
+  row(scene.groundPool, 'ground', 458, 1.6);
   return props;
 }
 

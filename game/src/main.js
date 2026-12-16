@@ -41,16 +41,17 @@ function goScene(i) {
 // Screenshot stills: real game states, frozen. Each shot is a
 // different scene with a different number of rings already pinned
 // and several changes still unfound, exactly as a player mid-hunt
-// would see it. ?shot=1 market 3 found · 2 library 4 · 3 reef 2 ·
-// 4 observatory 5 (with a hint ring breathing on the next one).
+// would see it. ?shot=1 reef 2 found · 2 observatory 5 (hint ring
+// breathing) · 3 harbour 3 · 4 library 4 — the cleanest poster
+// scenes first, the crowded night market not on the cover.
 const params = new URLSearchParams(location.search);
 const shot = params.get('shot');
 if (shot) {
   const plans = {
-    1: { scene: 0, found: 3, time: 187, score: 300 },
-    2: { scene: 3, found: 4, time: 142, score: 1450 },
-    3: { scene: 6, found: 2, time: 203, score: 2600 },
-    4: { scene: 11, found: 5, time: 96, score: 5400 },
+    1: { scene: 6, found: 2, time: 203, score: 2600 },
+    2: { scene: 11, found: 5, time: 96, score: 5400 },
+    3: { scene: 1, found: 3, time: 187, score: 300 },
+    4: { scene: 3, found: 4, time: 142, score: 1450 },
   };
   const plan = plans[shot] || plans[1];
   game.unlocked = SCENES.length;
@@ -65,7 +66,7 @@ if (shot) {
   }
   game.score = plan.score;
   game.timeLeft = plan.time;
-  if (shot === '4') useHint(game);
+  if (shot === '2') useHint(game);
   game.message = `${game.foundCount} pinned, ${7 - game.foundCount} still hiding. Pip is giggling somewhere.`;
   ui.t = 1.2;
   drawFrame(ctx, game, ui);

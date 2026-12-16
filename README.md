@@ -7,8 +7,9 @@ AFTER version. Dawn opens the doors in four minutes — spot all
 seven changes in each picture before it does.
 
 **12 scenes · 84 hidden changes · 336 painted props** — two
-near-identical pictures side by side, numbered rings on the changes
-you have pinned, and a big counter of how many are still hiding.
+near-identical poster pictures side by side, each built around one
+huge sun, moon, window or dome, numbered rings on the changes you
+have pinned, and a big counter of how many are still hiding.
 
 [![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/bjh33396fan-hash/spot-1215/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
@@ -48,11 +49,11 @@ Village · 4. The Grand Library · 5. Desert Oasis Caravan ·
 Farm at Dusk · 9. Clocktower Square · 10. Bamboo Tea Garden ·
 11. Volcano Hot Springs · 12. Observatory Hill
 
-Each scene paints 28 props — sky, middle ground and foreground —
-from 31 prop kinds (lanterns, stalls, boats, snowmen, shelves,
-coral, telescopes, one suspicious cat…) over its own backdrop, all
-from a seeded layout, so both pictures match exactly except for
-Pip's seven changes.
+Each scene paints 28 props — sky, middle ground and foreground,
+poster-big — from 31 prop kinds (lanterns, stalls, boats, snowmen,
+shelves, coral, telescopes, one suspicious cat…) over its own
+backdrop with one giant centrepiece, all from a seeded layout, so
+both pictures match exactly except for Pip's seven changes.
 
 ## Running it
 
